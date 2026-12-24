@@ -101,7 +101,7 @@ body{display:flex;justify-content:center;font-family:system-ui,-apple-system,'Se
         if (ch === ' ') continue;
         var x = (c + 0.5) * pcell, y = (r + 0.5) * pcellh;
         var warm = 0.55 + 0.45 * v;
-        pc.fillStyle = 'rgba(' + Math.round(255 * (0.55 + 0.45 * warm)) + ',' + Math.round(200 * warm + 40 * v) + ',' + Math.round(140 * warm + 20 * v) + ',' + (0.30 + 0.70 * v).toFixed(3) + ')';
+        pc.fillStyle = 'rgba(' + Math.round(255 * (0.62 + 0.38 * warm)) + ',' + Math.round(205 * warm + 45 * v) + ',' + Math.round(150 * warm + 25 * v) + ',' + (0.40 + 0.60 * v).toFixed(3) + ')';
         pc.fillText(ch, x, y);
         if (v > 0.42 && meltPts.length < 1500 && (r + c) % 2 === 0) {
           meltPts.push({ x: x, y: y, v: v, ox: 0, oy: 0 });
@@ -201,9 +201,14 @@ body{display:flex;justify-content:center;font-family:system-ui,-apple-system,'Se
     var grow = smooth((t - t0) / 2.6);
     if (grow <= 0) return;
     var cx = W / 2, cy = H * 0.50;
-    var s = W * 0.088 * (0.35 + 0.65 * grow);
-    var flutter = 0.30 + 0.70 * Math.abs(Math.sin(t * 3.1));
+    var s = W * 0.105 * (0.35 + 0.65 * grow);
+    var flutter = 0.62 + 0.38 * Math.abs(Math.sin(t * 2.2));
+    var gg = ctx.createRadialGradient(cx, cy, 4, cx, cy, s * 4.2);
+    gg.addColorStop(0, 'rgba(255,190,110,' + (0.20 * grow).toFixed(3) + ')');
+    gg.addColorStop(0.55, 'rgba(255,150,70,' + (0.07 * grow).toFixed(3) + ')');
+    gg.addColorStop(1, 'rgba(255,140,60,0)');
     ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(cx, cy, s * 4.2, 0, 6.2832); ctx.fill();
     for (var i = 0; i < butterN; i++) {
       var b = butterflyPoint(i);
       var wob = Math.sin(t * 2 + i) * 0.03;
@@ -221,8 +226,8 @@ body{display:flex;justify-content:center;font-family:system-ui,-apple-system,'Se
     if (t < t0 || !meltPts.length) return;
     var g = smooth((t - t0) / 3.4);
     var cx = W / 2, cy = H * 0.50;
-    var s = W * 0.088;
-    var flutter = 0.30 + 0.70 * Math.abs(Math.sin(t * 3.1));
+    var s = W * 0.105;
+    var flutter = 0.62 + 0.38 * Math.abs(Math.sin(t * 2.2));
     ctx.globalCompositeOperation = 'lighter';
     for (var i = 0; i < meltPts.length; i++) {
       var p = meltPts[i];
