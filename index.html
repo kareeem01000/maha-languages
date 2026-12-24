@@ -23,10 +23,12 @@ body{display:flex;justify-content:center;font-family:system-ui,-apple-system,'Se
 #cap{position:absolute;left:0;right:0;top:22%;padding:0 26px;text-align:center;font-family:Georgia,'Times New Roman',serif;font-style:italic;color:#ffe8cd;font-size:clamp(19px,5.6vw,25px);line-height:1.42;opacity:0;transition:opacity .8s ease;text-shadow:0 0 30px rgba(255,190,120,.28),0 2px 14px rgba(0,0,0,.8)}
 #cap.on{opacity:1}
 #cap b{display:block;font-weight:400;font-size:1.12em;letter-spacing:.02em}
-#hint{position:absolute;left:0;right:0;bottom:74px;text-align:center;font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.24em;color:rgba(255,225,190,.42);opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+#hint{position:absolute;left:0;right:0;bottom:30%;text-align:center;font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.24em;color:rgba(255,225,190,.42);opacity:0;transition:opacity 1.2s ease;pointer-events:none}
 #hint.on{opacity:1}
 #name{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-family:Georgia,serif;font-style:italic;font-size:clamp(16px,4.6vw,20px);color:#ffd9a8;opacity:0;transition:opacity 1.4s ease;text-shadow:0 0 22px rgba(255,180,100,.45)}
 #name.on{opacity:.92}
+#closing{position:absolute;left:0;right:0;bottom:118px;padding:0 28px;text-align:center;font-family:Georgia,serif;font-style:italic;font-size:clamp(17px,4.9vw,21px);line-height:1.5;color:#ffe4c2;opacity:0;transition:opacity 1.6s ease;text-shadow:0 0 26px rgba(255,180,110,.35)}
+#closing.on{opacity:.95}
 #snd{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:5;background:rgba(255,255,255,.06);border:1px solid rgba(255,220,180,.18);color:#ffe3c4;font:11px system-ui,sans-serif;padding:7px 11px;border-radius:99px}
 #fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#8a7a63;font-size:13px;text-align:center;padding:30px}
 </style>
@@ -38,6 +40,7 @@ body{display:flex;justify-content:center;font-family:system-ui,-apple-system,'Se
   <div id="cap"><b>before this year ends,</b>he wrote i love you in sixty languages</div>
   <div id="hint">hold your finger on her</div>
   <div id="name">for maha</div>
+  <div id="closing">he wrote it sixty ways<br>and it turned into you</div>
 </div>
 <script>
 (function () {
@@ -66,10 +69,10 @@ body{display:flex;justify-content:center;font-family:system-ui,-apple-system,'Se
   }
 
   function buildPortrait() {
-    var pw = W * 0.90;
+    var pw = W * 0.96;
     var ph = pw * (img.height / img.width);
-    if (ph > H * 0.68) { ph = H * 0.68; pw = ph * (img.width / img.height); }
-    pRect = { x: (W - pw) / 2, y: H * 0.145, w: pw, h: ph };
+    if (ph > H * 0.70) { ph = H * 0.70; pw = ph * (img.width / img.height); }
+    pRect = { x: (W - pw) / 2, y: H * 0.115, w: pw, h: ph };
     pcols = Math.max(8, Math.round(pw / pcell));
     prows = Math.max(8, Math.round(ph / pcellh));
     portrait.width = Math.round(pw * DPR); portrait.height = Math.round(ph * DPR);
@@ -109,7 +112,7 @@ body{display:flex;justify-content:center;font-family:system-ui,-apple-system,'Se
 
   // ---------- particles for the butterfly ----------
   var parts = [];
-  var butterN = 620;
+  var butterN = 1500;
   function butterflyPoint(i) {
     var t = (i / butterN) * Math.PI * 2 * 6;
     var r = Math.exp(Math.cos(t)) - 2 * Math.cos(4 * t) - Math.pow(Math.sin(t / 12), 5);
@@ -137,7 +140,8 @@ body{display:flex;justify-content:center;font-family:system-ui,-apple-system,'Se
     if (!stage.capOn) { cap.classList.add('on'); stage.capOn = true; }
     if (!stage.capOff && t > 3.6) { cap.classList.remove('on'); stage.capOff = true; }
     if (!stage.hintOn && t > 11.4) { hint.classList.add('on'); stage.hintOn = true; }
-    if (!stage.nameOn && t > 16.4) { nameEl.classList.add('on'); stage.nameOn = true; }
+    if (!stage.nameOn && t > 17.2) { nameEl.classList.add('on'); stage.nameOn = true; }
+    if (!stage.closeOn && t > 18.4) { var ce = document.getElementById('closing'); if (ce) ce.classList.add('on'); stage.closeOn = true; }
     if (touched && stage.hintOn && t > 13) { hint.classList.remove('on'); stage.hintOn = false; stage.hintOff = true; }
   }
 
@@ -197,7 +201,7 @@ body{display:flex;justify-content:center;font-family:system-ui,-apple-system,'Se
     var grow = smooth((t - t0) / 2.6);
     if (grow <= 0) return;
     var cx = W / 2, cy = H * 0.50;
-    var s = W * 0.052 * (0.35 + 0.65 * grow);
+    var s = W * 0.088 * (0.35 + 0.65 * grow);
     var flutter = 0.30 + 0.70 * Math.abs(Math.sin(t * 3.1));
     ctx.globalCompositeOperation = 'lighter';
     for (var i = 0; i < butterN; i++) {
@@ -217,7 +221,7 @@ body{display:flex;justify-content:center;font-family:system-ui,-apple-system,'Se
     if (t < t0 || !meltPts.length) return;
     var g = smooth((t - t0) / 3.4);
     var cx = W / 2, cy = H * 0.50;
-    var s = W * 0.052;
+    var s = W * 0.088;
     var flutter = 0.30 + 0.70 * Math.abs(Math.sin(t * 3.1));
     ctx.globalCompositeOperation = 'lighter';
     for (var i = 0; i < meltPts.length; i++) {
